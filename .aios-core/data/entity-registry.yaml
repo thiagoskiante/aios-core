@@ -1,7 +1,7 @@
 metadata:
   version: 1.0.0
-  lastUpdated: '2026-02-16T20:22:35.905Z'
-  entityCount: 508
+  lastUpdated: '2026-02-21T03:05:54.772Z'
+  entityCount: 513
   checksumAlgorithm: sha256
 entities:
   tasks:
@@ -3927,6 +3927,69 @@ entities:
         extensionPoints: []
       checksum: sha256:0e69435307db814563823896e7ba9b29a4a9c10d90f6dedec5cb7a6d6f7ba936
       lastVerified: '2026-02-16T20:19:27.659Z'
+    analyze-prompt:
+      path: .aios-core/development/tasks/analyze-prompt.md
+      type: task
+      purpose: >-
+        ** Receive a raw customer service prompt and extract its structural blocks, detect internal conflicts,
+        consolidate repeated rules, and identify types without defined templates.
+      keywords:
+        - analyze
+        - prompt
+        - 'task:'
+        - customer
+        - service
+      usedBy:
+        - generate-structured-prompt
+      dependencies: []
+      adaptability:
+        score: 0.8
+        constraints: []
+        extensionPoints: []
+      checksum: sha256:81e5f399591e42b1f58153fa7e7da553bfd53f59d8d3bd24194effa0d71d87ba
+      lastVerified: '2026-02-21T03:05:54.770Z'
+    generate-review-report:
+      path: .aios-core/development/tasks/generate-review-report.md
+      type: task
+      purpose: >-
+        ** Produce a structured review report from `prompt_analysis`, summarizing conflicts found, rules consolidated,
+        gaps detected, and variants generated.
+      keywords:
+        - generate
+        - review
+        - report
+        - 'task:'
+        - prompt
+      usedBy: []
+      dependencies: []
+      adaptability:
+        score: 0.8
+        constraints: []
+        extensionPoints: []
+      checksum: sha256:ce15bf5d0603ad67fcc403c6658a0d5b1d573e0d78dc5915d049193dc8597650
+      lastVerified: '2026-02-21T03:05:54.771Z'
+    generate-structured-prompt:
+      path: .aios-core/development/tasks/generate-structured-prompt.md
+      type: task
+      purpose: >-
+        ** Using the `prompt_analysis` from `analyze-prompt`, produce a clean, conflict-free, ordered version of the
+        customer service prompt and generate structural variants for missing dispatch templates.
+      keywords:
+        - generate
+        - structured
+        - prompt
+        - 'task:'
+        - customer
+        - service
+      usedBy: []
+      dependencies:
+        - analyze-prompt
+      adaptability:
+        score: 0.8
+        constraints: []
+        extensionPoints: []
+      checksum: sha256:75ad7993660bbf445f55038890f91cc6a2c7b00a3afdb0d219db6d9e82772fc2
+      lastVerified: '2026-02-21T03:05:54.771Z'
   templates:
     activation-instructions-inline-greeting:
       path: .aios-core/product/templates/activation-instructions-inline-greeting.yaml
@@ -6000,7 +6063,9 @@ entities:
     dev-helper:
       path: .aios-core/core/code-intel/helpers/dev-helper.js
       type: module
-      purpose: Code intelligence helper for @dev agent tasks - IDS G4 automation, duplicate detection, conventions, blast radius
+      purpose: >-
+        Code intelligence helper for @dev agent tasks - IDS G4 automation, duplicate detection, conventions, blast
+        radius
       keywords:
         - code-intel
         - dev-helper
@@ -6009,11 +6074,7 @@ entities:
         - blast-radius
         - conventions
         - reuse
-      usedBy:
-        - dev-develop-story
-        - create-service
-        - dev-suggest-refactoring
-        - build-autonomous
+      usedBy: []
       dependencies:
         - code-intel
       adaptability:
@@ -9049,6 +9110,22 @@ entities:
         extensionPoints: []
       checksum: sha256:5dde817f220f1f452b53026643e267eb027e4a131d1e5fc4bbcf6ebd772da3bb
       lastVerified: '2026-02-15T19:33:09.495Z'
+    prompt-organizer:
+      path: .aios-core/development/agents/prompt-organizer.md
+      type: agent
+      purpose: '''Show all available commands with descriptions'''
+      keywords:
+        - prompt
+        - organizer
+        - prompt-organizer
+      usedBy: []
+      dependencies: []
+      adaptability:
+        score: 0.3
+        constraints: []
+        extensionPoints: []
+      checksum: sha256:ca716c288256dfea962a74232cc1d91c6a0e40ef56701244bc95462e4a68207f
+      lastVerified: '2026-02-21T03:05:54.769Z'
   checklists:
     agent-quality-gate:
       path: .aios-core/development/checklists/agent-quality-gate.md
